@@ -26,9 +26,9 @@ Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/refund', [LegalController::class, 'refund'])->name('legal.refund');
 
-// Protected routes - require authentication with rate limiting
+// Protected routes - require authentication and email verification with rate limiting
 // Limit to 60 requests per minute per user
-Route::middleware(['auth', 'throttle:60,1'])->group(function () {
+Route::middleware(['auth', 'verified', 'throttle:60,1'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
