@@ -25,11 +25,12 @@ class TenantController extends Controller
             'property_unit' => 'required|string|max:50',
             'rent_amount' => 'required|numeric|min:0',
             'due_date' => 'required|integer|min:1|max:31',
-            'security_deposit' => 'nullable|numeric|min:0',
             'lease_start' => 'required|date',
             'lease_end' => 'required|date|after:lease_start',
             'status' => 'string|in:active,inactive',
         ]);
+
+        $validated['security_deposit'] = $request->security_deposit ?? 0;
 
         // user_id is automatically set by BelongsToUser trait
         
