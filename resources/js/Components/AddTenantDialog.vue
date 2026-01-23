@@ -37,7 +37,7 @@ const form = useForm({
   property_unit: '',
   rent_amount: '',
   due_date: 1,
-  security_deposit: '',
+  security_deposit: 0,
   lease_start: new Date().toISOString().split('T')[0],
   lease_end: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
   status: 'active',
