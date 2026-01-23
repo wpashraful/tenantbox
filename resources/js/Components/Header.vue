@@ -24,9 +24,7 @@ const isOpen = ref(false);
   <header class="sticky top-0 z-50 border-b border-border bg-white">
     <div class="container flex h-16 items-center justify-between">
       <Link href="/" class="flex items-center gap-2">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-          <Building2 class="h-5 w-5 text-primary-foreground" />
-        </div>
+        <img src="/images/logo/logo.png" alt="TenantBox Logo" class="h-9 w-auto" />
         <span class="text-xl font-semibold text-foreground">TenantBook</span>
       </Link>
 

@@ -7,9 +7,10 @@ import { Link } from '@inertiajs/vue3';
     <div
         class="flex min-h-screen flex-col items-center bg-gray-100 pt-6 sm:justify-center sm:pt-0 dark:bg-gray-900"
     >
-        <div>
-            <Link href="/">
-                <ApplicationLogo class="h-20 w-20 fill-current text-gray-500" />
+        <div class="flex flex-col items-center gap-2">
+            <Link href="/" class="flex items-center gap-3">
+                <ApplicationLogo class="h-16 w-16" />
+                <span class="text-2xl font-bold text-gray-800 dark:text-gray-200">TenantBox</span>
             </Link>
         </div>
 

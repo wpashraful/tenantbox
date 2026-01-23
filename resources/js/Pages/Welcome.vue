@@ -155,24 +155,23 @@ const faqs = [
     <nav class="sticky top-0 z-50 border-b border-border bg-white/80 backdrop-blur-sm">
       <div class="container flex h-16 items-center justify-between">
         <div class="flex items-center gap-2">
-          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <Building2 class="h-5 w-5 text-primary-foreground" />
-          </div>
-          <span class="text-xl font-bold text-foreground">TenantBox</span>
+          <img src="/images/logo/logo.png" alt="TenantBox Logo" class="h-8 w-auto sm:h-9" />
+          <span class="text-lg sm:text-xl font-bold text-foreground">TenantBox</span>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 sm:gap-4">
           <Link
             v-if="canLogin"
             href="/login"
-            class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            class="text-xs sm:text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             Log in
           </Link>
           <Link v-if="canRegister" href="/register">
-            <Button size="lg" class="gap-2">
-              Get Started Free
-              <ArrowRight class="h-4 w-4" />
+            <Button size="sm" class="gap-1 sm:gap-2 text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5">
+              <span class="hidden sm:inline">Get Started Free</span>
+              <span class="sm:hidden">Sign Up</span>
+              <ArrowRight class="h-3 w-3 sm:h-4 sm:w-4" />
             </Button>
           </Link>
         </div>
@@ -447,9 +446,7 @@ const faqs = [
       <div class="container">
         <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div class="flex items-center gap-2">
-            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-              <Building2 class="h-4 w-4 text-primary-foreground" />
-            </div>
+            <img src="/images/logo/logo.png" alt="TenantBox Logo" class="h-8 w-auto" />
             <span class="font-bold text-foreground">TenantBox</span>
           </div>
           
