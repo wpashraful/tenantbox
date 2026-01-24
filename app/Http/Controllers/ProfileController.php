@@ -18,9 +18,22 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
+        $user = $request->user();
+        
+        // Generate initials from name
+        $nameParts = explode(' ', $user->name);
+        $initials = count($nameParts) >= 2 
+            ? strtoupper($nameParts[0][0] . $nameParts[1][0])
+            : strtoupper(substr($user->name, 0, 2));
+        
         return Inertia::render('Profile/Edit', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'mustVerifyEmail' => $user instanceof MustVerifyEmail,
             'status' => session('status'),
+            'auth' => [
+                'user' => array_merge($user->toArray(), [
+                    'initials' => $initials,
+                ]),
+            ],
         ]);
     }
 
